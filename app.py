@@ -12,7 +12,7 @@ BASE_URL = os.environ.get("BASE_URL")
 def homepage():
     return render_template('index.html', hide_or_show='hide', hide_or_not='hide')
 
-@app.route('/shrink', methods=[POST])
+@app.route('/shrink', methods=['POST'])
 def shrink():
     long_url = request.form.get("link").strip()
     alias = request.form.get("alias").strip().lower()
