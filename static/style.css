@@ -108,6 +108,7 @@ form{
     border-radius: 4px;
     background-color: #f5c7bf;
     color: red;
+    margin: 10px;
 }
 
 .shw2{
@@ -117,5 +118,6 @@ form{
     width: 90%;
     height: auto;
     color: black;
+    margin: 10px;
     background-color: #ace3b0;
 }
