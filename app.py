@@ -29,7 +29,7 @@ def shrink():
                 try:
                     n_response = requests.post(add_url, headers=header, json=["SET", alias, long_url])
                     data_comf = n_response.json()
-                    if data_comf["result"] == "ok":
+                    if data_comf["result"].lower() == "ok":
                         shrnk_link = BASE_URL + f"/redirect?code={alias}"
                         return render_template('index.html', final_link=shrnk_link, hide_or_show='hide', hide_or_not='shw2')
                     else:
