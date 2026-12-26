@@ -10,6 +10,14 @@
             <form method="POST" action="/shrink">
                 <label for="link">Enter link:</label>
                 <input name="link" type="text" placeholder="Enter long URL" required>
+                <label for="alias">Enter alias</label>
+                <input name="alias" placeholder="Enter alias" required>
+                <div class="{{ hide_or_show }}">
+                    <p>This alias is already occupied... Please try another alias.</p>
+                </div>
+                <div class="{{ hide_or_not }}">
+                    <p><b>Shrinked link: {{ final_link }}</b></p>
+                </div>
                 <button>Shrink it!</button>
             </form>
         </div>

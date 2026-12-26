@@ -9,7 +9,7 @@ body{
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 23px;
+    font-size: 25px;
 }
 
 h1{
@@ -27,7 +27,7 @@ h1{
     border: 5px solid black;
     border-radius: 3px;
     box-shadow: 5px 10px teal;
-    animation: anim 4s ease-in-out forwards;
+    animation: anim 2s ease-in-out forwards;
 }
 
 button{
@@ -92,4 +92,30 @@ form{
     to{
         transform: scale(0.95);
     }
+}
+
+.hide{
+    display: none;
+}
+
+.shw1{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    width: 80%;
+    height: auto;
+    border: 2.5px solid #9c1c02;
+    border-radius: 4px;
+    background-color: #f5c7bf;
+    color: red;
+}
+
+.shw2{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    width: 90%;
+    height: auto;
+    color: black;
+    background-color: #ace3b0;
 }
