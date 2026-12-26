@@ -3,6 +3,13 @@
 body{
     background: linear-gradient(135deg, #7ef29d, #0f68a9);
     font-family: 'Courier Prime', system-ui;
+    background-attachment: fixed;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
 }
 
 h1{
@@ -38,4 +45,5 @@ input{
     border-radius: 5px;
     font-size: 21px;
     text-align: center;
+    margin: 15px;
 }
