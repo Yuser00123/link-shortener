@@ -120,4 +120,6 @@ form{
     color: black;
     margin: 10px;
     background-color: #ace3b0;
+    border: 2px solid black;
+    border-radius: 5px;
 }
