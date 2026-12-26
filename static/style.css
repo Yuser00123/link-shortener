@@ -27,6 +27,7 @@ h1{
     border: 5px solid black;
     border-radius: 3px;
     box-shadow: 5px 10px teal;
+    animation: anim 4s ease-in-out forwards;
 }
 
 button{
@@ -35,6 +36,13 @@ button{
     border: 2px solid black;
     border-radius: 5px;
     font-size: 20px;
+    font-family: 'Courier Prime', system-ui;
+    animation: updown 2s ease-in-out infinite alternate;
+}
+
+button:active{
+    background-color: #d3d3d3;
+    animation: click 0.15s ease;
 }
 
 input{
@@ -46,4 +54,42 @@ input{
     font-size: 21px;
     text-align: center;
     margin: 15px;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes updown{
+    from{
+        transform: translate(0, 0);
+    }
+    to{
+        transform: translate(0, 5px);
+    }
+}
+
+@keyframes anim{
+    from{
+        opacity: 0;
+        transform: scale(0);
+    }
+    to{
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes click{
+    from{
+        transform: scale(1);
+    }
+    to{
+        transform: scale(0.95);
+    }
 }
