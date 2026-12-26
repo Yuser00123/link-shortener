@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Shrinkr</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+        <h1><strong><u>Shrinkr</u></strong></h1>
+        <div class="container">
+            <form method="POST" action="/shrink">
+                <label for="link">Enter link:</label>
+                <input name="link" type="text" placeholder="Enter long URL" required>
+                <button>Shrink it!</button>
+            </form>
+        </div>
+    </body>
+</html>
