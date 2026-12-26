@@ -24,10 +24,10 @@ def shrink():
         response = requests.get(check_url, headers=header)
         if response.status_code == 200:
             data = response.json()
-            if data['result'] == '0':
-                add_url = UPSTASH_DB_URL + "/set/" + alias + f"/{long_url}"
+            if data['result'] == 0:
+                add_url = UPSTASH_DB_URL
                 try:
-                    n_response = requests.post(add_url, headers=header)
+                    n_response = requests.post(add_url, headers=header, json=["SET", alias, long_url])
                     data_comf = n_response.json()
                     if data_comf["result"] == "ok":
                         shrnk_link = BASE_URL + f"/redirect?code={alias}"
@@ -41,7 +41,7 @@ def shrink():
         else:
             return render_template('error.html', text="Database service is having issues, please try again later....")
     except Exception as e:
-        return render_temolate('error.html', text=f"Error occured: {str(e)}")
+        return render_template('error.html', text=f"Error occured: {str(e)}")
 
 if __name__ == '__main__':
     app.run(debug=True)
