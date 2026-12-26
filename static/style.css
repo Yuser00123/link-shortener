@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+body{
+    background: linear-gradient(135deg, #7ef29d, #0f68a9);
+    font-family: 'Courier Prime', system-ui;
+}
+
+h1{
+    font-size: 30px;
+}
+
+.container{
+    width: 80%;
+    height: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 5px solid black;
+    border-radius: 3px;
+    box-shadow: 5px 10px teal;
+}
+
+button{
+    width: 30%;
+    height: 40px;
+    border: 2px solid black;
+    border-radius: 5px;
+    font-size: 20px;
+}
+
+input{
+    width: 90%;
+    height: 50px;
+    font-family: 'Courier Prime', system-ui;
+    border: 1px solid black;
+    border-radius: 5px;
+    font-size: 21px;
+    text-align: center;
+}
