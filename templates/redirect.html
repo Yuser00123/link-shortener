@@ -1,11 +1,19 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Redirecting...</title>
+        <title>Redirecting in 3 seconds...</title>
         <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     </head>
     <body>
         <h1>REDIRECTING...</h1>
         <h3>Destination link: {{ finl_link }}</h3>
+        <script>
+            var link = {{ finl_link | tojson }};
+            function redirect_to() {
+                window.location.href = link;
+            }
+
+            setTimeout(redirect_to(), 3000);
+        </script>
     </body>
 </html>
