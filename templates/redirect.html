@@ -9,11 +9,11 @@
         <h3>Destination link: {{ finl_link }}</h3>
         <script>
             var link = {{ finl_link | tojson }};
-            function redirect_to() {
+            function redirect_to(link) {
                 window.location.href = link;
             }
 
-            setTimeout(redirect_to(), 3000);
+            setTimeout(redirect_to, 3000, link);
         </script>
     </body>
 </html>
