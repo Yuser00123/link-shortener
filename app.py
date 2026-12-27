@@ -65,6 +65,16 @@ def redirect():
                             url_data = n_response.json()
                             finl_link = url_data['result']
                             return render_template('redirect.html', finl_link=finl_link)
+                        else:
+                            return render_template('error.html', text='Sorry we were not able to retrieve the url...')
+                    except Exception as e:
+                        return render_template('error.html', text=f"Error occurred: {str(e)}")
+                else:
+                    return render_template('error.html', text='The url is wrong...')
+            else:
+                return render_template('Database services are unavailable right now...Please try again later')
+        except Exception as e:
+            return render_error('error.html', text=f"Error occurred: {str(e)}")
 
 if __name__ == '__main__':
     app.run(debug=True)
