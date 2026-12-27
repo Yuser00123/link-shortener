@@ -43,5 +43,28 @@ def shrink():
     except Exception as e:
         return render_template('error.html', text=f"Error occured: {str(e)}")
 
+@app.route('/redirect')
+def redirect():
+    header = {
+        'Authorization': f'Bearer {UPSTASH_TOKEN}'
+    }
+    key_alias = request.args.get("code")
+    if key_alias == None:
+        return render_template('error.html', text='There is no url code...')
+    else :
+        try:
+            check_url = UPSTASH_DB_URL + "/exists/" + code
+            response = requests.get(check_url, headers=header)
+            if response.status_code == 200:
+                data = response.json()
+                if data["result"] == 1:
+                    try:
+                        getting_url = UPSTASH_DB_URL + '/get/' + code
+                        n_response = requests.get(getting_url, headers=header)
+                        if n_response.status_code == 200:
+                            url_data = n_response.json()
+                            finl_link = url_data['result']
+                            return render_template('redirect.html', finl_link=finl_link)
+
 if __name__ == '__main__':
     app.run(debug=True)
