@@ -53,13 +53,13 @@ def redirect():
         return render_template('error.html', text='There is no url code...')
     else :
         try:
-            check_url = UPSTASH_DB_URL + "/exists/" + code
+            check_url = UPSTASH_DB_URL + "/exists/" + key_alias
             response = requests.get(check_url, headers=header)
             if response.status_code == 200:
                 data = response.json()
                 if data["result"] == 1:
                     try:
-                        getting_url = UPSTASH_DB_URL + '/get/' + code
+                        getting_url = UPSTASH_DB_URL + '/get/' + key_alias
                         n_response = requests.get(getting_url, headers=header)
                         if n_response.status_code == 200:
                             url_data = n_response.json()
