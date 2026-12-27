@@ -72,9 +72,9 @@ def redirect():
                 else:
                     return render_template('error.html', text='The url is wrong...')
             else:
-                return render_template('Database services are unavailable right now...Please try again later')
+                return render_template('error.html', text='Database services are unavailable right now...Please try again later')
         except Exception as e:
-            return render_error('error.html', text=f"Error occurred: {str(e)}")
+            return render_template('error.html', text=f"Error occurred: {str(e)}")
 
 if __name__ == '__main__':
     app.run(debug=True)
