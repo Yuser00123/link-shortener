@@ -10,7 +10,10 @@
         <div class="container">
             <form method="POST" action="/shrink">
                 <label for="link">Enter link:</label>
-                <input name="link" type="text" placeholder="Enter long URL" required>
+                <input name="link" type="url" placeholder="Enter long URL" required>
+                <div class="{{ hid_no }}">
+                    <p>This url is not in valid format or it is not a url at all...</p>
+                </div>
                 <label for="alias">Enter alias:</label>
                 <input name="alias" placeholder="Enter alias" required>
                 <div class="{{ hide_or_show }}">

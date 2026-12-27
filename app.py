@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request
 import requests
 import os
+import validators
 
 app = Flask(__name__)
 
@@ -10,7 +11,7 @@ BASE_URL = os.environ.get("BASE_URL")
 
 @app.route('/')
 def homepage():
-    return render_template('index.html', hide_or_show='hide', hide_or_not='hide')
+    return render_template('index.html', hide_or_show='hide', hide_or_not='hide', hid_no='hide')
 
 @app.route('/shrink', methods=['POST'])
 def shrink():
@@ -19,29 +20,34 @@ def shrink():
     header = {
         'Authorization': f'Bearer {UPSTASH_TOKEN}'
     }
-    try:
-        check_url = UPSTASH_DB_URL + "/exists/" + alias
-        response = requests.get(check_url, headers=header)
-        if response.status_code == 200:
-            data = response.json()
-            if data['result'] == 0:
-                add_url = UPSTASH_DB_URL
-                try:
-                    n_response = requests.post(add_url, headers=header, json=["SET", alias, long_url])
-                    data_comf = n_response.json()
-                    if data_comf["result"].lower() == "ok":
-                        shrnk_link = BASE_URL + f"/redirect?code={alias}"
-                        return render_template('index.html', final_link=shrnk_link, hide_or_show='hide', hide_or_not='shw2')
-                    else:
-                        return render_template('error.html', text="Failed to shrink the url...")
-                except Exception as e:
-                    return render_template('error.html', text=f"Error occured: {str(e)}")
+    valid_or_not = validators.url(long_url)
+    if valid_or_not == True:
+        try:
+            check_url = UPSTASH_DB_URL + "/exists/" + alias
+            response = requests.get(check_url, headers=header)
+            if response.status_code == 200:
+                data = response.json()
+                if data['result'] == 0:
+                    add_url = UPSTASH_DB_URL
+                    try:
+                        n_response = requests.post(add_url, headers=header, json=["SET", alias, long_url])
+                        data_comf = n_response.json()
+                        if data_comf["result"].lower() == "ok":
+                            shrnk_link = BASE_URL + f"/redirect?code={alias}"
+                            return render_template('index.html', final_link=shrnk_link, hide_or_show='hide', hide_or_not='shw2', hid_no='hide')
+                        else:
+                            return render_template('error.html', text="Failed to shrink the url...")
+                    except Exception as e:
+                        return render_template('error.html', text=f"Error occured: {str(e)}")
+                else:
+                    return render_template('index.html', hide_or_show='shw1', hide_or_not='hide', hid_no='hide')
             else:
-                return render_template('index.html', hide_or_show='shw1', hide_or_not='hide')
-        else:
-            return render_template('error.html', text="Database service is having issues, please try again later....")
-    except Exception as e:
-        return render_template('error.html', text=f"Error occured: {str(e)}")
+                return render_template('error.html', text="Database service is having issues, please try again later....")
+        except Exception as e:
+            return render_template('error.html', text=f"Error occured: {str(e)}")
+    else:
+        return render_template('index.html', hide_or_show='hide', hide_or_not='hide', hid_no='shw1')
+
 
 @app.route('/redirect')
 def redirect():
