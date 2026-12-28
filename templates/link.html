@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Shrinked Link</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    </head>
+    <body>
+        <h1><u>Shrinked Link</u></h1>
+        <div class="container">
+            <p><b><u>SHRINKED LINK: </u></b>
+                <textarea readonly>{{ final_link }}</textarea>
+            </p>
+            <p><b><u>QR CODE</u></b>
+                <img class="qr" src="{{ img_src }}" alt="{{ final_link }}">
+            </p>
+            <p><b><u>NOTE:</u> YOU WILL NOT BE ABLE TO SEE THIS PAGE AGAIN</b></p>
+        </div>
+        <div class="btn-container">
+            <button onclick="window.location.href=`{{ url_for('homepage') }}`">Shrink Another</button>
+        </div>
+    </body>
+</html>

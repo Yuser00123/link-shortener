@@ -2,6 +2,7 @@ from flask import Flask, render_template, request
 import requests
 import os
 import validators
+import urllib.parse
 
 app = Flask(__name__)
 
@@ -9,9 +10,11 @@ UPSTASH_DB_URL = os.environ.get("UPSTASH_REDIS_DB_URL")
 UPSTASH_TOKEN = os.environ.get("UPSTASH_TOKEN")
 BASE_URL = os.environ.get("BASE_URL")
 
+qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="
+
 @app.route('/')
 def homepage():
-    return render_template('index.html', hide_or_show='hide', hide_or_not='hide', hid_no='hide')
+    return render_template('index.html', hide_or_show='hide', hid_no='hide')
 
 @app.route('/shrink', methods=['POST'])
 def shrink():
@@ -34,19 +37,21 @@ def shrink():
                         data_comf = n_response.json()
                         if data_comf["result"].lower() == "ok":
                             shrnk_link = BASE_URL + f"/redirect?code={alias}"
-                            return render_template('index.html', final_link=shrnk_link, hide_or_show='hide', hide_or_not='shw2', hid_no='hide')
+                            encoded_link = urllib.parse.quote(shrnk_link, safe="")
+                            qr_code = qr_url + encoded_link
+                            return render_template('link.html', final_link=shrnk_link, img_src=qr_code)
                         else:
                             return render_template('error.html', text="Failed to shrink the url...")
                     except Exception as e:
                         return render_template('error.html', text=f"Error occured: {str(e)}")
                 else:
-                    return render_template('index.html', hide_or_show='shw1', hide_or_not='hide', hid_no='hide')
+                    return render_template('index.html', hide_or_show='shw1', hid_no='hide')
             else:
                 return render_template('error.html', text="Database service is having issues, please try again later....")
         except Exception as e:
             return render_template('error.html', text=f"Error occured: {str(e)}")
     else:
-        return render_template('index.html', hide_or_show='hide', hide_or_not='hide', hid_no='shw1')
+        return render_template('index.html', hide_or_show='hide', hid_no='shw1')
 
 
 @app.route('/redirect')
