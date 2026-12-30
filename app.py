@@ -116,5 +116,9 @@ def admin_page():
     else:
         return render_template('error.html', text='Your entered password is wrong....')
 
+@app.route('/info')
+def info():
+    return render_template('info.html')
+
 if __name__ == '__main__':
     app.run(debug=True)

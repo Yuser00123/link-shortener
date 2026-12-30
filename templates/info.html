@@ -12,6 +12,7 @@
                 <li>To view admin page you have to go <a href="{{ url_for('admin_p') }}">here</a> and then enter your password.</li>
                 <li>Admin page only shows the no. of links created.</li>
                 <li>All the links are stored in Upstash Redis DB.</li>
+                <li>Shrinked links expired after one week from creation day.</li>
             </ul>
             <button onclick="window.location.href=`{{ url_for('homepage') }}`">Go To Homepage</button>
         </div>
