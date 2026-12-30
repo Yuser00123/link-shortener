@@ -35,7 +35,7 @@ def shrink():
                 if data['result'] == 0:
                     add_url = UPSTASH_DB_URL
                     try:
-                        n_response = requests.post(add_url, headers=header, json=["SET", alias, long_url])
+                        n_response = requests.post(add_url, headers=header, json=["SET", alias, long_url, "EX", 604800])
                         data_comf = n_response.json()
                         if data_comf["result"].lower() == "ok":
                             shrnk_link = BASE_URL + f"/redirect?code={alias}"
