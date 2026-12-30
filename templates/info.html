@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Information</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    </head>
+    <body>
+        <h1><u>INFORMATION</u></h1>
+        <div class="container">
+            <ul>
+                <li>To view admin page you have to go <a href="{{ url_for('admin_p') }}">here</a> and then enter your password.</li>
+                <li>Admin page only shows the no. of links created.</li>
+                <li>All the links are stored in Upstash Redis DB.</li>
+            </ul>
+            <button onclick="window.location.href=`{{ url_for('homepage') }}`">Go To Homepage</button>
+        </div>
+    </body>
+</html>

@@ -6,7 +6,7 @@
         <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
     </head>
     <body>
-        <h1><strong><u>Shrinkr</u></strong></h1>
+        <h1><strong><u>SHRINKR</u></strong></h1>
         <div class="container">
             <form method="POST" action="/shrink">
                 <label for="link">Enter link:</label>
@@ -21,6 +21,7 @@
                 </div>
                 <button>Shrink it!</button>
             </form>
+            <p class="small">Read some info <a href="{{ url_for('info') }}">here</a>.</p>
         </div>
     </body>
 </html>

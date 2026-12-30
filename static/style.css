@@ -157,3 +157,11 @@ textarea{
 .shr-ano{
     height: 50px;
 }
+
+.small{
+    font-size: 12px;
+}
+
+a{
+    color: yellow;
+}
