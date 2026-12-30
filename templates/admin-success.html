@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Admin Page</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}"> 
+    </head>
+    <body>
+        <h1>Admin Panel</h1>
+        <div class="container">
+            <p><b>Total links created: </b>{{ total_links }}</p>
+        </div>
+    </body>
+</html>

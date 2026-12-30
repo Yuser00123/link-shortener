@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Admin Page</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    </head>
+    <body>
+        <h1>ADMIN PAGE LOGIN</h1>
+        <div class="container">
+            <form method="POST" action="/admin-success">
+                <input type="password" placeholder="Enter password" name="my-pass" required>
+                <button>SUBMIT</button>
+            </form>
+        </div>
+    </body>
+</html>

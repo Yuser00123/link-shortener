@@ -150,9 +150,14 @@ textarea{
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: 10px;
 }
 
 .qr{
     border: 2.5px solid black;
     border-radius: 3.5px;
+}
+
+.shr-ano{
+    height: 50px;
 }

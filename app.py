@@ -10,6 +10,8 @@ UPSTASH_DB_URL = os.environ.get("UPSTASH_REDIS_DB_URL")
 UPSTASH_TOKEN = os.environ.get("UPSTASH_TOKEN")
 BASE_URL = os.environ.get("BASE_URL")
 
+ADMIN_PASS = os.environ.get("ADMIN_PASS")
+
 qr_url = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="
 
 @app.route('/')
@@ -86,6 +88,33 @@ def redirect():
                 return render_template('error.html', text='Database services are unavailable right now...Please try again later')
         except Exception as e:
             return render_template('error.html', text=f"Error occurred: {str(e)}")
+
+@app.route('/admin')
+def admin_p():
+    return render_template('admin.html')
+
+@app.route('/admin-success', methods=['POST'])
+def admin_page():
+    user_pass = request.form.get('my-pass')
+    if user_pass == ADMIN_PASS:
+        size_url = UPSTASH_DB_URL + "/dbsize"
+        header = {
+            'Authorization': f"Bearer {UPSTASH_TOKEN}"
+        }
+        try:
+            response = requests.get(size_url, headers=header)
+            if response.status_code == 200:
+                data = response.json()
+                num_key = data["result"]
+                return render_template('admin-success.html', total_links=num_key)
+            else:
+                error_msg = "Sorry, API request failed to fetch data... Please try again later"
+                return render_template('error.html', text=error_msg)
+        except Exception as e:
+            error = f"Error occurred: {str(e)}"
+            return render_template('error.html', text=error)
+    else:
+        return render_template('error.html', text='Your entered password is wrong....')
 
 if __name__ == '__main__':
     app.run(debug=True)
